@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Builder - Professional Resume Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-file-alt"></i> CV Builder</h1>
+            <p>Create your professional resume with ease</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="form-container">
+                    <div class="section-wrapper">
+                        <h2 data-section="personal">
+                            <span><i class="fas fa-edit"></i> Personal Information</span>
+                            <i class="fas fa-chevron-down section-toggle"></i>
+                        </h2>
+                        <div class="section-content" id="personal-section">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" placeholder="Enter your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <textarea id="address" placeholder="Enter your address"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn</label>
+                                <input type="url" id="linkedin" placeholder="Enter your LinkedIn URL">
+                            </div>
+                            <div class="form-group">
+                                <label for="summary">Professional Summary</label>
+                                <textarea id="summary" placeholder="Write a brief professional summary"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-wrapper">
+                        <h2 data-section="experience">
+                            <span><i class="fas fa-briefcase"></i> Work Experience</span>
+                            <i class="fas fa-chevron-down section-toggle"></i>
+                        </h2>
+                        <div class="section-content" id="experience-section">
+                            <div id="experienceContainer">
+                                <div class="experience-item">
+                                    <div class="form-group">
+                                        <label>Job Title</label>
+                                        <input type="text" class="jobTitle" placeholder="Enter job title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company</label>
+                                        <input type="text" class="company" placeholder="Enter company name">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Start Date</label>
+                                            <input type="month" class="startDate">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>End Date</label>
+                                            <input type="month" class="endDate">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <textarea class="jobDescription" placeholder="Describe your responsibilities and achievements"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="addExperience" class="btn-secondary">
+                                <i class="fas fa-plus"></i> Add Experience
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="section-wrapper">
+                        <h2 data-section="education">
+                            <span><i class="fas fa-graduation-cap"></i> Education</span>
+                            <i class="fas fa-chevron-down section-toggle"></i>
+                        </h2>
+                        <div class="section-content" id="education-section">
+                            <div id="educationContainer">
+                                <div class="education-item">
+                                    <div class="form-group">
+                                        <label>Degree</label>
+                                        <input type="text" class="degree" placeholder="Enter your degree">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Institution</label>
+                                        <input type="text" class="institution" placeholder="Enter institution name">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Start Date</label>
+                                            <input type="month" class="eduStartDate">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>End Date</label>
+                                            <input type="month" class="eduEndDate">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>GPA (Optional)</label>
+                                        <input type="text" class="gpa" placeholder="Enter GPA">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="addEducation" class="btn-secondary">
+                                <i class="fas fa-plus"></i> Add Education
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="section-wrapper">
+                        <h2 data-section="skills">
+                            <span><i class="fas fa-tools"></i> Skills</span>
+                            <i class="fas fa-chevron-down section-toggle"></i>
+                        </h2>
+                        <div class="section-content" id="skills-section">
+                            <div class="form-group">
+                                <label for="skills">Skills (comma separated)</label>
+                                <textarea id="skills" placeholder="e.g., JavaScript, React, Node.js, Python"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-wrapper">
+                        <h2 data-section="certifications">
+                            <span><i class="fas fa-certificate"></i> Certifications</span>
+                            <i class="fas fa-chevron-down section-toggle"></i>
+                        </h2>
+                        <div class="section-content" id="certifications-section">
+                            <div id="certificationContainer">
+                                <div class="certification-item">
+                                    <div class="form-group">
+                                        <label>Certification Name</label>
+                                        <input type="text" class="certName" placeholder="Enter certification name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Issuing Organization</label>
+                                        <input type="text" class="certOrg" placeholder="Enter issuing organization">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Date Obtained</label>
+                                        <input type="month" class="certDate">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="addCertification" class="btn-secondary">
+                                <i class="fas fa-plus"></i> Add Certification
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" id="generatePDF" class="btn-primary">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                        <button type="button" id="resetForm" class="btn-secondary">
+                            <i class="fas fa-refresh"></i> Reset Form
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                    <button type="button" id="togglePreview" class="btn-secondary">
+                        <i class="fas fa-expand"></i> Full Screen
+                    </button>
+                </div>
+                <div class="preview-container" id="previewContainer">
+                    <div class="cv-preview" id="cvPreview">
+                        <!-- CV content will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
